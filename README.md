@@ -112,7 +112,7 @@ python -m unittest discover -s tests -v
 
 ## Rebuild Milestone 2 measurements
 
-From the report repository, use the existing M1 inventory and twelve schema 21 full-corpus archives.
+From the report repository, use the existing M1 inventory and the twelve schema 21 full-corpus archives from the 17–18 November 2026 Colab benchmark. The checked-in results use revisions `d150eb6` and `2594da5`. The final handoff applies source-verified BibTeX metadata corrections, which are documented in the [standardization chapter](book/content/milestone2/03_standardization.md#verified-metadata-updates-for-the-final-handoff).
 
 ```bash
 python scripts/aggregate_m2.py --source ../input
@@ -122,6 +122,10 @@ jupyter-book build --all -W --keep-going book/
 The aggregator streams each `member/account/Milestone2/dataset/snapshot/full/full.tar.gz` and checks its internal summary against the adjacent `m2_stats.json`. It reconciles per-paper outcomes with the export manifest, checks benchmark receipts, and matches the M1 publication and version keys. Account labels identify runs within their own milestone. Member assignment and publication ID connect the two inventories.
 
 The resulting `book/data_m2/` snapshot contains one row per publication, one per version, node-kind counts, and one provenance and benchmark row per run. Join `versions.csv` to `papers.csv` on the string `arxiv_id` and join papers to `runs.csv` on `run_id`. Run one ingestion at a time. An ordinary book build only needs the checked-in CSVs.
+
+In `runs.csv`, `parse_peak_ram_mb` is the peak process-tree RSS during parsing in MiB. `peak_ram_mb` uses the window recorded by `ram_sampling_scope`. For the November receipts the window is `parse`. With the updated runner and `--parquet`, `parse_and_export` covers parsing through Parquet export, and the receipt also reports the separate parse-only peak.
+
+To measure the updated parser, pin the code revision and rerun the twelve full account partitions on Colab CPU with `--parquet`. Use a fresh output directory or `--force` to process all publications, since both revisions use schema 21 and can reuse completed output. The `--reprocess-papers` option is for checking selected publications. Keep the new receipts and archives together and update the snapshot descriptions and coverage figures when incorporating the new measurements.
 
 ## 🌐 Automated GitHub Pages Deployment
 

@@ -3,7 +3,7 @@
 Welcome to the comprehensive technical report for the **arXiv Knowledge Discovery and Entity Resolution Project**, conducted as part of the *Introduction to Data Science* course at VNUHCM - University of Science (HCMUS).
 
 > [!NOTE]
-> Milestone 2 tracked **27,608 versions** of the **20,000 assigned publications**. Of the **18,902 publications** that qualified for handoff, **17,890 contributed parsed elements** and **1,012 had only confirmed no-TeX versions**.
+> The November Milestone 2 benchmark tracked **27,608 versions** of **20,000 assigned publications**. Of the **18,902 publications** that qualified for handoff, **17,890 contributed parsed elements** and **1,012 had only confirmed no-TeX versions**. The final submission package also incorporates {ref}`293 verified updates to existing BibTeX entries <m2-final-handoff>`.
 
 ---
 
@@ -66,6 +66,6 @@ This Jupyter Book covers data acquisition in Milestone 1 and the preparation of 
    - Technical methodology (OAI-PMH `arXivRaw`, mirror streaming, Semantic Scholar pagination, dual-backup, and pacing policies).
    - [Corpus Statistics](milestone1/03_corpus_stats.ipynb): Key performance indicators, storage reduction percentiles (95.74% saved), version multiplicity distributions, and citation pool categorization.
    - [Performance Benchmarking](milestone1/04_performance.ipynb): Wall time, RAM (RSS), and disk measurements across 107 recorded runs, including per-paper processing time distributions.
-2. **Milestone 2 — Hierarchical Parsing and Standardization** follows a two-version publication through the parser, then evaluates coverage, deduplication and resource use across twelve runs. [Overview](milestone2/01_overview.md) · [Results and publication lookup](milestone2/04_m2_stats.ipynb)
+2. **Milestone 2 — Hierarchical Parsing and Standardization** follows a two-version publication through the parser, reports coverage and resource use across twelve Colab runs, and documents the bibliography updates in the final handoff. [Overview](milestone2/01_overview.md) · [Results and publication lookup](milestone2/04_m2_stats.ipynb)
 3. **[Academic References](references.md)**
 

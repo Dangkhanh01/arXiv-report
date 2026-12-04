@@ -91,6 +91,20 @@ def validate_export(papers, manifest):
         row["exclusion_reason"] = exclusions.get(pid, "")
 
 
+def benchmark_ram(receipt):
+    boundaries = receipt["boundaries"]
+    # The archived receipts used a parse-only sampler and predate the scope field.
+    scope = boundaries.get("ram_sampling_scope", "parse")
+    check(scope in ("parse", "parse_and_export"), f"Unknown RAM sampling scope: {scope}")
+    parse_peak = boundaries["parse_phase"]["peak_ram_mb"]
+    peak = receipt["metrics"]["peak_ram_mb"]
+    if scope == "parse":
+        check(parse_peak == peak, "Parse-only peak RAM differs from receipt metrics")
+    elif parse_peak is not None and peak is not None:
+        check(parse_peak <= peak, "Parse peak RAM exceeds parse and export peak")
+    return dict(ram_sampling_scope=scope, parse_peak_ram_mb=parse_peak)
+
+
 def read_run(path, source):
     summary = json.loads(path.read_text(encoding="utf-8"))
     run_id = summary["run_id"]
@@ -121,6 +135,7 @@ def read_run(path, source):
                workers=receipt["config"]["workers"], environment=receipt["environment"]["environment_type"],
                colab_cpu_verified=receipt["environment"]["colab_cpu_verified"],
                papers=len(papers), **{k: summary[k] for k in METRICS},
+               **benchmark_ram(receipt),
                working_bytes=disk["working_bytes"], tables_directory_bytes=disk["parquet_bytes"],
                parquet_shard_bytes=sum(f["bytes"] for f in manifest["files"]),
                **{f"{k}_rows": manifest["rows"][k] for k in ("elements", "hierarchy", "bibtex")})

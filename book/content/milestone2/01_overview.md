@@ -1,9 +1,9 @@
 # Milestone 2 — Hierarchical Parsing and Standardization
 
-The parser recorded an outcome for all 27,608 expected versions and produced a clean parse for 25,037 of them. The course asks for a version-specific tree, a shared store of elements and a unified bibliography for each publication. {cite:p}`hcmus_statement_m2`
+The archived Colab benchmark from 17–18 November 2026 recorded an outcome for all 27,608 expected versions and produced a clean parse for 25,037 of them. The course asks for a version-specific tree, a shared store of elements and a unified bibliography for each publication. {cite:p}`hcmus_statement_m2`
 
 ```{note}
-**18,902 of 20,000 publications (94.51%) qualified for handoff.** Each expected version had to be cleanly parsed or confirmed empty, the stored tree had to pass validation, and all cited keys had to resolve. Eligibility applies to the whole publication.
+**18,902 of 20,000 publications (94.51%) qualified for handoff in the benchmark.** Each expected version had to be cleanly parsed or confirmed empty, the stored tree had to pass validation, and all cited keys had to resolve. Eligibility applies to the whole publication.
 ```
 
 ## From a source archive to three tables
@@ -48,9 +48,11 @@ To reconstruct a tree, filter by publication and version, then join both endpoin
 
 ## What qualified for export
 
-The runner completed all 20,000 publication tasks across 12 account runs. A publication with only expected empty versions could qualify with zero elements. The handoff writer checked the ready marker, stored decision and artifacts before including a publication.
+The November benchmark completed all 20,000 publication tasks across 12 account runs. A publication with only expected empty versions could qualify with zero elements. The handoff writer checked the ready marker, stored decision and artifacts before including a publication.
 
 The manifests give one exclusion reason for each of the remaining 1,098 publications. Unresolved citations take precedence over partial or failed versions, so the exclusion counts describe the handoff decision. One publication can have additional diagnostics. The [statistics notebook](04_m2_stats.ipynb) shows the breakdown, the exported row counts and a lookup for every publication.
+
+For the final submission package, the team applied **293 source-verified metadata corrections to existing BibTeX rows in 201 publications** and retained their citation keys. The {ref}`handoff review <m2-final-handoff>` explains how the team selected those updates after comparing the parser outputs.
 
 The [parsing chapter](02_parsing.md) follows a two-version paper from source files to a sentence. The [standardization chapter](03_standardization.md) follows that sentence across revisions.
 

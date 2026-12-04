@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from aggregate_m2 import add_paper, validate_export, version_counts
+from aggregate_m2 import add_paper, benchmark_ram, validate_export, version_counts
 
 
 class M2ReportTests(unittest.TestCase):
@@ -42,6 +42,18 @@ class M2ReportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Export-ready elements"):
             validate_export(papers, wrong)
 
+    def test_ram_metrics_preserve_parse_and_export_boundaries(self):
+        receipt = {"boundaries": {"parse_phase": {"peak_ram_mb": 64.0}},
+                   "metrics": {"peak_ram_mb": 64.0}}
+        self.assertEqual(benchmark_ram(receipt),
+                         dict(ram_sampling_scope="parse", parse_peak_ram_mb=64.0))
+        receipt["metrics"]["peak_ram_mb"] = 256.0
+        with self.assertRaisesRegex(ValueError, "Parse-only peak RAM"):
+            benchmark_ram(receipt)
+        receipt["boundaries"]["ram_sampling_scope"] = "parse_and_export"
+        self.assertEqual(benchmark_ram(receipt),
+                         dict(ram_sampling_scope="parse_and_export", parse_peak_ram_mb=64.0))
+
     def test_report_rows_reconcile_with_m1_and_handoff_inventory(self):
         def rows(relative):
             with (ROOT / "book" / relative).open(encoding="utf-8", newline="") as stream:
@@ -55,6 +67,8 @@ class M2ReportTests(unittest.TestCase):
         self.assertEqual(len({r["arxiv_id"] for r in papers}), 20000)
         self.assertEqual(len(papers), 20000)
         self.assertEqual(len({r["run_id"] for r in runs}), 12)
+        self.assertTrue(all(r["ram_sampling_scope"] == "parse" and r["parse_peak_ram_mb"] == r["peak_ram_mb"]
+                            for r in runs))
         self.assertEqual(Counter(r["exclusion_reason"] for r in papers),
                          {"": 18902, "unresolved_citations": 717, "partial_version": 260,
                           "gate_not_passed": 110, "failed_version": 11})
