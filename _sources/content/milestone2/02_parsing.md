@@ -22,7 +22,7 @@ flowchart TD
     S --> T
 ```
 
-For **2606.15734**, the recorded root in both versions was `acl_latex.tex`. Each traversal used that root plus `Table/main-top1000.tex`, `Table/Capability.tex` and `Table/ood.tex`. Both versions finished with status `parsed`.
+In the November benchmark, the recorded root for **2606.15734** in both versions was `acl_latex.tex`. Each traversal used that root plus `Table/main-top1000.tex`, `Table/Capability.tex` and `Table/ood.tex`. Both versions finished with status `parsed`.
 
 ## From headings to sentences
 
